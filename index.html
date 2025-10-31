@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boll&Branch - clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      background: #fff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .announcement-bar {
+      background-color: #6b3a00;
+      text-align: center;
+      color: white;
+      font-size: 14px;
+      padding: 14px 0;
+      position: relative;
+    }
+
+    .announcement-bar a {
+      color: white;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .nav-right {
+      position: absolute;
+      right: 30px;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      color: white;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      border-bottom: 1px solid #ffffff;
+      background-color: white;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+      transition: color 0.3s;
+      color: black;
+      
+    }
+
+    .nav-links a:hover {
+      color: #6b3a00;
+    }
+
+    .icons span {
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      height: 90vh;
+      background: url('https://cdn.sanity.io/images/1k4z419d/prod-poseidon/b971917d680b06eafcf79bb63861d7c7f35879a0-2880x1140.png?auto=format')
+        no-repeat center center/cover;
+        filter: brightness(120%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      z-index: 2;
+    }
+
+    .hero-content h4 {
+      font-style: italic;
+      font-weight: 100;
+      margin-bottom: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: white;
+      color: #333;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: background 0.3s;
+      padding: 12px 48px;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: #eaeaea;
+    }
+
+    /* SHOP CATEGORY SECTION */
+    .shop-category {
+      padding: 60px 10%;
+      text-align: center;
+    }
+
+    .shop-category h2 {
+      margin-bottom: 30px;
+      font-size: 28px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .category-card {
+      background: #f8f8f8;
+      padding: 0;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      overflow: hidden;
+    }
+
+
+    .category-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-text {
+      padding: 20px;
+    }
+
+    .card-text h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .card-text p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+
+    .overlay {
+  pointer-events: none;
+}
+
+.navbar {
+  position: relative;
+  z-index: 10;
+}
+
+    
+
+/* HERO */
+.hero1{
+  background:url('https://i.pinimg.com/736x/d9/18/18/d91818bfd1344cc846c70eee8c467780.jpg') center/cover no-repeat;
+  height:70vh;
+  display:flex;
+  align-items:center;
+  padding-left:5%;
+}
+.hero-content h1{font-size:48px;color:#fff;margin:10px 0}
+.hero-content h4{color:#fff;letter-spacing:2px}
+.hero-content button{
+  padding:20px 25px;border:1px solid #fff;background:none;color:#fff;cursor:pointer;
+}
+
+/* PRODUCT STRIP */
+.product-strip{background:#f5f0eb;padding:15px 0;overflow-x:auto}
+.strip-container{
+  display:flex;gap:20px;padding:5px 25px;white-space:nowrap
+}
+.strip-container .item{width:360px; height: 320px;align-items:center; padding: 20px;}
+.strip-container img{width:100%; height: 100%;}
+
+/* BIG promo */
+.promo{display:flex;height:80vh}
+.promo-img{
+  width:50%;
+  background:url('https://cdn.sanity.io/images/1k4z419d/prod-poseidon/41bc8ae1721f206d7472d24478a2cd7302b35d35-1440x1288.png?auto=format') center/cover no-repeat;
+}
+.promo-text{
+  width:50%;background:#4c4a3f;color:#fff;padding:50px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+.promo-text h6{
+  font-weight: lighter;
+  font-size: 15px;
+}
+.quote{font-size:24px;margin:20px 0}
+
+/* SHOP BY COLOR */
+.color-section{padding:50px;background:#faf7f2}
+.color-section h2{text-align:center;margin-bottom:30px}
+.color-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  padding:0 50px;
+}
+.color-card img{width:100%;border-radius:8px}
+
+/* STORY BANNER */
+.story-banner{
+  background:url('https://cdn.sanity.io/images/1k4z419d/prod-poseidon/758e2a3a09ef77db1aa9568ddc84a95c7c831178-2856x1124.jpg?auto=format') center/cover no-repeat;
+  text-align:center;padding:250px 20px;color:white; 
+}
+.story-banner button{
+  margin-top:20px;padding:10px 20px;border:1px solid #fff;background:none;color:white;cursor:pointer;
+}
+
+/* SERVICES */
+.services{
+  display:flex;justify-content:space-between;
+  padding:80px;background:#7a1f2b;color:#fff; gap: 10px;
+}
+.services .service img{
+  width:240px;height:280px;object-fit:cover;border-radius:6px; gap: 10px;
+}
+.services .service{text-align:center}
+
+a{
+  color: white;
+}
+/* FOOTER */
+footer {
+  background: #f7f7f7;
+  padding: 50px 8%;
+  font-family: Georgia, serif;
+  color: #333;
+}
+
+.newsletter h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.input-box {
+  display: flex;
+  width: 340px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 8px;
+  margin: 15px 0 30px;
+}
+
+.input-box input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 15px;
+}
+
+.input-box button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.socials a {
+  margin-right: 18px;
+  font-size: 20px;
+  color: #333;
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 50px;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.footer-links .col h4 {
+  font-size: 17px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.footer-links .col a {
+  display: block;
+  font-size: 15px;
+  margin: 7px 0;
+  text-decoration: none;
+  color: #444;
+}
+
+.footer-links .col a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 40px;
+  border-top: 1px solid #ddd;
+  padding-top: 20px;
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="announcement-bar">
+    <p>
+      This Holiday, the gift is in the giving.
+      <a href="#">Shop Gift Guide</a>
+    </p>
+    <div class="nav-right">
+      <a href="#">Origin Track</a>
+      <a href="#">About Us</a>
+      <a href="#">Stores</a>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="logo">BOLL & BRANCH</div>
+    <nav>
+      <ul class="nav-links">
+       <li><a href="./index.html">Home</a></li>
+        <li><a href="./pillows.html">Bedding Layers</a></li>
+        <li><a href="./curtains.html">Bath & Lounge</a></li>
+        <li><a href="./gift.html">Gifts</a></li>
+        <li><a href="#">Pillows & Inserts</a></li>
+        <li><a href="#">Sale</a></li>
+        <li><a href="#">Sheets</a></li>
+      </ul>
+    </nav>
+    <div class="icons">
+      <span>🔍</span>
+      <span>🛒</span>
+      <span>👤</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h4>This Season's Greatest Luxury</h4>
+      <h1>Extraordinary Comfort,<br />Made For You</h1>
+      <a href="#" class="btn">SHOP SHEETS</a>
+    </div>
+  </section>
+
+  <section class="shop-category">
+    <h2>Shop By Category</h2>
+    <div class="category-grid">
+      <div class="category-card">
+        <img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/90053bff1c56772f577cf675e12fd6e2542bb658-670x840.png?auto=format&width=1600&crop=center" alt="Sheets" />
+        <div class="card-text">
+          <h3>Sheets</h3>
+          <p>Softer & softer fabrics, made for you in the finest long-staple, 100% organic cotton.</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/9e6fd62868ef42723576b73ca6ace3ac0b956729-670x840.png?auto=format&width=2200&crop=center" alt="Bedding Layers" />
+        <div class="card-text">
+          <h3>Bedding Layers</h3>
+          <p>Beautiful duvets and blankets designed for every season and sleeping style.</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/d21614f3bbdae3e1e9f63a19494cae38245c9804-670x840.png?auto=format&width=2200&crop=center" alt="Pillows & Inserts" />
+        <div class="card-text">
+          <h3>Pillows & Inserts</h3>
+          <p>Choose from plush, medium, or firm pillows for your perfect night’s sleep.</p>
+        </div>
+      </div>
+
+      <div class="category-card">
+        <img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/91ba62951dd25f62a05b7674af24e658ee3ab069-670x840.png?auto=format&width=1200&crop=center" alt="Bath & Lounge" />
+        <div class="card-text">
+          <h3>Bath & Lounge</h3>
+          <p>Wrap yourself in spa-like softness with luxurious bath towels and robes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+   <section class="hero1">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h4>The Hosting Sale</h4>
+      <h1>20% OFF<h1>
+      <h4>Holiday hosting essentials, <br> on orders of $299+.</h4>
+      <a href="#" class="btn">SHOP SHEETS</a>
+    </div>
+  </section>
+<!-- PRODUCT STRIP -->
+<section class="product-strip">
+  <div class="strip-container">
+      <div class="item"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/79cf67d0ca9597312657cf309bc416d1a69bb2e8-1660x1594.webp?auto=format&width=2200&crop=center"><p>Holiday Hosting Bundle</p></div>
+      <div class="item"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/05bf55aa757f85195b6acfa64c1d4b954b696f1c-1660x1594.webp?auto=format&width=2200&crop=center"><p>Sig Hemmed Sheet Set</p></div>
+      <div class="item"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/d6f84fdc6d5fc8504e2b0b0b3eeb9cbd4693c9e5-1660x1594.png?auto=format&width=2200&crop=center"><p>Waffle Bed Blanket</p></div>
+      <div class="item"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/b2162a1b71ce9a6aaaa3498cf9e670cae7e0b9e4-1660x1594.jpg?auto=format&width=2200&crop=center"><p>Percale Sheet Set</p></div>
+      <div class="item"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/0c009149e4129d58859d53512dc3106f74d5dead-1660x1594.jpg?auto=format&width=2200&crop=center"><p>Dream Bed Blanket</p></div>
+  </div>
+</section>
+
+<!-- BIG IMAGE + TEXT -->
+<section class="promo">
+  <div class="promo-img"></div>
+  <div class="promo-text">
+      <h3>Customer Review</h3>
+      <p class="quote">"THE VERY BEST SHEETS I'VE EVER SLEPT ON."</p>
+      <h6>I will definitely purchase more, and with the holidays around the corner, I’ll surprise and delight my friends and family!" </h6>
+      <br><br>
+      <p class="author">— HELLENA O.</p><br><br>
+      <button class="btn">Shop Sheets</button>
+  </div>
+</section>
+
+<!-- SHOP BY COLOR -->
+<section class="color-section">
+  <h2>Shop By Color</h2>
+  <div class="color-grid">
+    <div class="color-card"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/13ae8e2a10fd76ca6a34e00879df90797b6fdbfe-670x840.png?auto=format&width=2200&crop=center"><p>Holly</p></div>
+
+    <div class="color-card"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/c7c79b176034352fdc0774a0bf1685de3e958166-670x840.png?auto=format&width=2200&crop=center"><p>Neutral</p></div>
+    
+    <div class="color-card"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/3febd263ccd59985477eefdacdc38e202308fb64-670x840.png?auto=format&width=1800&crop=center"><p>Brown</p></div>
+    
+    <div class="color-card"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/75d0807312694ab5d8f40f3414d9925ddf7fb172-670x840.jpg?auto=format&width=2400&crop=center"><p>Purple</p></div>
+
+  </div>
+</section>
+
+<!-- STORY BANNER -->
+<section class="story-banner">
+  <h1>NEVER SETTLING FOR THE STATUS QUO</h1>
+  <p>Ethically-crafted bedding, redefining luxury</p>
+  <button>Read Our Story</button>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="service"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/e2f966a59a3fcc683deb2d250b9513116f1ed8f3-670x840.png?auto=format&width=2000&crop=center"><h3>Free Shipping </h3><br>
+  <p>Plus extended returns through 1/31/26<br><br> <a href="#">Learn More</a></p>
+  </div>
+  <div class="service"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/e822f2272b212e83e65e6390a216836e067c33e2-670x840.png?auto=format&width=2400&crop=center"><h3>Helping From Home</h3><br>
+  <p>Bringing comfort and care to our communities <br><br> <a href="#">Join The Cause</a></p>
+  </div>
+  <div class="service"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/6d167a69c0c39110635b0cc4b6cb54da05283e85-670x840.png?auto=format&width=2200&crop=center"><h3>Design Consultation</h3><br>
+    <p>Free Consultations at your preferred time & place.<br><br> <a href="#">Book Now</a></p>
+  </div>
+  <div class="service"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/0b346c7244ec285872bfe11622dcb70c86dbfe62-670x840.png?auto=format&width=2200&crop=center"><h3>Customer Service</h3><br>
+  <p>Here to help Monday-Friday 9am-8pm; <br><br> <a href="#">Contact Us</a> </p>
+  </div><br>
+  <div class="service"><img src="https://cdn.sanity.io/images/1k4z419d/prod-poseidon/c4e8f433ee88f605aa9084ccadb9247e793ec91f-670x840.png?auto=format&width=2400&crop=center"><h3>Boll & Branch Gift Cards</h3><br>
+  <p>Send a gift card to their home or inbox <br><br> <a href="#">Shop Now</a></p>
+  </div><br>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="newsletter">
+      <h2>20% off your first order</h2>
+      <div class="input-box">
+        <input type="email" placeholder="Email Address">
+        <button>→</button>
+      </div>
+
+      <div class="socials">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+      </div>
+  </div>
+
+  <div class="footer-links">
+    <div class="col">
+      <h4>Our Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Reviews</a>
+      <a href="#">Stories</a>
+      <a href="#">Careers</a>
+      <a href="#">Origin Track</a>
+      <a href="#">Impact Report</a>
+      <a href="#">Press</a>
+      <a href="#">Helping From Home</a>
+    </div>
+
+    <div class="col">
+      <h4>Customer Service</h4>
+      <a href="#">Contact Us</a>
+      <a href="#">Chat with a Specialist</a>
+      <a href="#">Shipping & Return Policy</a>
+      <a href="#">Returns & Exchanges</a>
+      <a href="#">FAQ</a>
+      <a href="#">Laundry Care</a>
+    </div>
+
+    <div class="col">
+      <h4>Resources</h4>
+      <a href="#">Trade Program</a>
+      <a href="#">Curator Program</a>
+      <a href="#">Design Services</a>
+      <a href="#">Wholesale</a>
+      <a href="#">Official Promotional Rules</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Do Not Sell My Info</a>
+    </div>
+
+    <div class="col">
+      <h4>Shop</h4>
+      <a href="#">Store Locations</a>
+      <a href="#">Design Consultations</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Fabric Swatches</a>
+      <a href="#">Bestsellers</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Terms of Service | Accessibility Statement | Social Media Policy | Cookie Settings</p>
+    <p>© 2025 All Rights Reserved</p>
+  </div>
+</footer>
+
+
+  
+
+</body>
+</html>
